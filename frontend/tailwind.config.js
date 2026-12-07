@@ -1,0 +1,1 @@
+export default { content: ['./index.html', './src/**/*.{js,jsx}'], theme: { extend: { colors: { rose: { 50:'#fff5f7',100:'#ffe4eb',300:'#ffb6c8',400:'#ff8fab',500:'#ff6fae',600:'#ec5d99' }, skysoft:'#a2d2ff' }, boxShadow: { soft:'0 12px 35px rgba(212,95,132,.10)' }, borderRadius: { '4xl':'2rem' } } }, plugins: [] };
