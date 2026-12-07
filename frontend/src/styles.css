@@ -1,0 +1,4 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{font-family:Nunito,ui-sans-serif,system-ui;color:#493b43;background:#fffafb;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}button{cursor:pointer}.leaflet-container{z-index:1}.leaflet-popup-content-wrapper{border-radius:18px}.leaflet-control-zoom a{color:#ff6fae!important}.scrollbar-hide::-webkit-scrollbar{display:none}.soft-scroll{scrollbar-color:#ffc9d5 transparent;scrollbar-width:thin}

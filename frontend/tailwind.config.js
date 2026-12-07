@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{colors:{rose:{50:'#fff5f7',100:'#ffe5eb',200:'#ffc9d5',300:'#ffafc0',400:'#ff8fab',500:'#ff6fae'},sky:{200:'#bde0fe',300:'#a2d2ff'}},boxShadow:{soft:'0 12px 35px rgba(255,111,174,.12)'}},fontFamily:{sans:['Nunito','ui-sans-serif','system-ui']}},plugins:[]};
