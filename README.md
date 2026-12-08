@@ -1,28 +1,64 @@
-# KosMap
+# KosMap 🏡💕
 
-Platform pencarian dan pemetaan kos mahasiswa dengan antarmuka pastel yang ramah, API Express, dan database MySQL.
+KosMap adalah platform pencarian dan pemetaan kos mahasiswa dengan UI soft-pastel, React + Tailwind CSS, API Express.js, dan MySQL. Frontend dan backend berjalan di folder serta terminal terpisah.
 
 ## Struktur proyek
 
-- `frontend/` — React, Vite, dan Tailwind CSS; jalankan terpisah pada port 5173.
-- `backend/` — API Express dan MySQL; jalankan terpisah pada port 4000.
+```text
+frontend/   React, Vite, Tailwind CSS, Leaflet/OpenStreetMap
+backend/    Express API, autentikasi JWT, MySQL
+  sql/      Skema database
+  src/      API dan data demo
+```
 
-## Jalankan aplikasi
+## Menjalankan aplikasi
 
-1. Buat database MySQL, misalnya `kosmap`, lalu jalankan `backend/sql/schema.sql`.
-2. Salin `backend/.env.example` menjadi `backend/.env` dan sesuaikan kredensial MySQL serta `JWT_SECRET`.
-3. Di terminal pertama: `cd backend && npm install && npm run seed && npm run dev`.
-4. Di terminal kedua: `cd frontend && npm install && npm run dev`.
-5. Buka URL Vite yang ditampilkan (biasanya http://localhost:5173).
+Persyaratan: Node.js 18+, MySQL 8+, dan dua terminal.
 
-Akun demo (jalankan seed terlebih dahulu):
+1. Buat database beserta tabel dengan menjalankan `backend/sql/schema.sql` pada MySQL. Skrip tersebut membuat database `kosmap`.
+2. Salin `backend/.env.example` menjadi `backend/.env`, kemudian isi kredensial MySQL dan ganti `JWT_SECRET` dengan nilai acak yang kuat.
+3. Terminal pertama — API:
 
-| Peran | Email | Kata sandi |
-| --- | --- | --- |
-| Mahasiswa | `mahasiswa@kosmap.test` | `kosmap123` |
-| Pemilik | `pemilik@kosmap.test` | `kosmap123` |
-| Admin | `admin@kosmap.test` | `kosmap123` |
+   ```bash
+   cd backend
+   npm install
+   npm run seed
+   npm run dev
+   ```
 
-Fitur inti: pencarian dan filter kos, peta OpenStreetMap dengan pin hati pink, perbandingan 2–3 kos, favorit, booking dan QR check-in, riwayat sewa sesuai peran, ulasan terverifikasi, pesan pemilik, dashboard, dan POS. API menghitung jarak memakai `ST_Distance_Sphere` pada kolom MySQL `POINT`.
+   API tersedia di `http://localhost:4000`; pemeriksaan status di `http://localhost:4000/api/health`.
 
-> Untuk QR, endpoint `POST /api/riwayat/scan` menerima `kosId`, `kamarId`, dan token autentikasi pengguna. Implementasi ini menyediakan alur check-in API; pembuatan QR fisik dapat dihubungkan pada UI/operasional berikutnya.
+4. Terminal kedua — web:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+   Buka URL yang ditampilkan Vite, biasanya `http://localhost:5173`. Jika API berjalan di host lain, atur `VITE_API_URL` di `frontend/.env` (contoh: `VITE_API_URL=http://localhost:4000/api`).
+
+## Akun demo
+
+Seed membuat akun demo dengan kata sandi `kosmap123`:
+
+| Peran | Email |
+| --- | --- |
+| Mahasiswa/penyewa | `mahasiswa@kosmap.test` |
+| Pemilik kos | `pemilik@kosmap.test` |
+| Admin | `admin@kosmap.test` |
+
+## Fitur
+
+- Jelajahi kos dengan pencarian, filter harga/fasilitas, kartu foto, jarak, fasilitas, dan peta OpenStreetMap dengan penanda berbentuk hati.
+- Pilih kos terlebih dahulu untuk melihat kamar yang tersedia, kemudian lakukan booking. Booking dan check-in QR yang berhasil menyimpan baris baru di `riwayat_sewa` serta menandai kamar tidak tersedia dalam satu transaksi database.
+- Riwayat penyewaan dibatasi menurut peran: mahasiswa hanya melihat riwayat miliknya, pemilik hanya riwayat kos yang dimilikinya, dan admin dapat melihat seluruh riwayat.
+- Favorit, perbandingan kos, ulasan penyewa terverifikasi, dan pesan antara penyewa dengan pemilik.
+- Dashboard untuk pemilik dan admin, data transaksi, serta POS dengan metode pembayaran tunai, transfer, dan QRIS.
+
+Endpoint `POST /api/riwayat/scan` adalah endpoint check-in QR: kirim token Bearer pengguna yang masuk serta JSON `{ "kosId": 1, "kamarId": 1 }`. Integrasi kamera atau generator QR fisik dapat ditambahkan di atas alur API ini.
+
+## Perintah tambahan
+
+- Backend: `npm start` untuk menjalankan API tanpa nodemon; `npm run seed` untuk mengisi atau memperbarui akun demo, data kos, dan kamar.
+- Frontend: `npm run build` untuk membuat build produksi; `npm run preview` untuk meninjau build tersebut.
